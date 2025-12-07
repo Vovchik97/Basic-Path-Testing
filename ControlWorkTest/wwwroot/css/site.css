@@ -1,0 +1,30 @@
+:root {
+  --primary: #2a9d8f;      /* бирюзовый */
+  --primary-dark: #264653; /* тёмно-синий */
+  --secondary: #e76f51;    /* оранжево-красный — для ошибок */
+  --success: #2a9d8f;
+  --warning: #f4a261;
+  --light: #f8f9fa;
+  --dark: #264653;
+}
+
+body {
+  background-color: #f9fbfd;
+  color: #333;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+.btn-primary:hover {
+  background-color: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+
+.text-primary { color: var(--primary); }
+.text-error { color: var(--secondary); }
+.bg-primary-gradient {
+  background: linear-gradient(135deg, #2a9d8f 0%, #264653 100%);
+  color: white;
+}

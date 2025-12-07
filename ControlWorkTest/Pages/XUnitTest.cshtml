@@ -1,0 +1,130 @@
+﻿@page
+@model ControlWorkTest.Pages.XUnitTestsModel
+@{
+ViewData["Title"] = "Автоматическое тестирование xUnit";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="mb-0"><i class="bi bi-robot me-2 text-success"></i>Автоматическое тестирование xUnit</h1>
+            <p class="text-muted mb-0">Unit-тесты для всех веток Варианта 9</p>
+        </div>
+        <a href="/" class="btn btn-outline-primary">
+            <i class="bi bi-arrow-left"></i> К тестированию
+        </a>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-8">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="bi bi-info-circle me-1"></i> О тестировании</h5>
+                </div>
+                <div class="card-body">
+                    <p>Автоматические unit-тесты, написанные с использованием фреймворка <strong>xUnit</strong>.</p>
+                    <ul class="mb-0">
+                        <li><i class="bi bi-check-circle-fill text-success me-1"></i> Покрытие всех веток функции</li>
+                        <li><i class="bi bi-border-all text-primary me-1"></i> Граничные и особые случаи</li>
+                        <li><i class="bi bi-bug text-danger me-1"></i> Проверка деления на ноль</li>
+                        <li><i class="bi bi-shield-check text-success me-1"></i> Сравнение эталона и ошибочной реализации</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm text-center">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-gear me-1"></i> Запуск</h5>
+                </div>
+                <div class="card-body d-flex flex-column justify-content-center">
+                    <form method="post">
+                        <button type="submit" class="btn btn-success btn-lg w-100 mb-2">
+                            <i class="bi bi-play-circle-fill me-1"></i>Запустить
+                        </button>
+                    </form>
+                    <small class="text-muted">Тесты выполняются мгновенно</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.TestResults != null && Model.TestResults.Any())
+    {
+    <div class="card shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center bg-dark text-white">
+            <h5 class="mb-0"><i class="bi bi-clipboard-data me-2"></i> Результаты xUnit-тестов</h5>
+            <span class="badge bg-success">@Model.TestResults.Count</span>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                    <tr>
+                        <th>Тест</th>
+                        <th>Данные</th>
+                        <th>Путь</th>
+                        <th>Ожидаемо</th>
+                        <th>Фактически</th>
+                        <th>Статус</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var result in Model.TestResults)
+                    {
+                    <tr>
+                        <td><small class="badge bg-secondary">@result.TestMethod</small></td>
+                        <td class="fw-monospace">@result.Input.A, @result.Input.B, @result.Input.C, @result.Input.X</td>
+                        <td><small class="text-muted">@result.Path</small></td>
+                        <td>@(double.IsNaN(result.ExpectedResult) ? "NaN" : double.IsInfinity(result.ExpectedResult) ? "∞" : result.ExpectedResult.ToString("F4"))</td>
+                        <td>@(double.IsNaN(result.ActualResult) ? "NaN" : double.IsInfinity(result.ActualResult) ? "∞" : result.ActualResult.ToString("F4"))</td>
+                        <td>
+                            @if (result.IsSuccessful)
+                            {
+                            <span class="text-success"><i class="bi bi-check-circle me-1"></i> OK</span>
+                            }
+                            else
+                            {
+                            <span class="text-danger"><i class="bi bi-x-circle me-1"></i> FAIL</span>
+                            }
+                        </td>
+                    </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="row mt-3 g-2">
+                <div class="col-md-6">
+                    <div class="card bg-light text-center">
+                        <div class="card-body py-2">
+                            @{
+                            var successRate = Model.TestResults.Count > 0 ? (double)Model.TestResults.Count(r => r.IsSuccessful) / Model.TestResults.Count * 100 : 0;
+                            }
+                            <h4 class="mb-0 @(successRate == 100 ? "text-success" : successRate >= 80 ? "text-warning" : "text-danger")">
+                                @successRate.ToString("F0")%
+                            </h4>
+                            <small class="text-muted">Успешно</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card bg-light text-center">
+                        <div class="card-body py-2">
+                            <h4 class="mb-0 text-primary">@Model.TestResults.Count(r => r.IsSuccessful) / @Model.TestResults.Count</h4>
+                            <small class="text-muted">Пройдено</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.LastRunTime.HasValue)
+    {
+    <div class="text-end mt-2">
+        <small class="text-muted">Завершено: @Model.LastRunTime.Value.ToString("dd.MM.yyyy HH:mm:ss")</small>
+    </div>
+    }
+    }
+</div>

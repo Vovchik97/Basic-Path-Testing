@@ -1,0 +1,117 @@
+﻿@page
+@model ControlWorkTest.Pages.FlowChartsModel
+@{
+ViewData["Title"] = "Блок-схемы и управляющий граф";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="mb-0"><i class="bi bi-diagram-3 me-2 text-primary"></i>Блок-схемы и управляющий граф</h1>
+            <p class="text-muted mb-0">Анализ структуры программы по Варианту 9</p>
+        </div>
+        <a href="/" class="btn btn-outline-primary">
+            <i class="bi bi-arrow-left"></i> Назад
+        </a>
+    </div>
+
+    <ul class="nav nav-tabs mb-4" id="flowchartTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="reference-tab" data-bs-toggle="tab" data-bs-target="#reference" type="button" role="tab">
+                <i class="bi bi-check-circle me-1"></i> Эталон
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="faulty-tab" data-bs-toggle="tab" data-bs-target="#faulty" type="button" role="tab">
+                <i class="bi bi-bug me-1"></i> Ошибки
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="control-graph-tab" data-bs-toggle="tab" data-bs-target="#control-graph" type="button" role="tab">
+                <i class="bi bi-graph-up me-1"></i> Управление
+            </button>
+        </li>
+    </ul>
+
+    <div class="tab-content" id="flowchartTabsContent">
+        <div class="tab-pane fade show active" id="reference" role="tabpanel">
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="bi bi-diagram-3 me-1"></i> Блок-схема эталонной функции</h5>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-3">
+                        <img src="~/images/reference-function-detailed.png" alt="Блок-схема эталонной функции" class="img-fluid border rounded" style="max-height: 450px;">
+                    </div>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-caret-right text-success me-1"></i> <code>a·x⁴ + b·x²</code> при <code>x < 0, b ≠ 0</code></li>
+                        <li><i class="bi bi-caret-right text-success me-1"></i> <code>(x + a)/c</code> при <code>x ≥ 0, c ≠ 0</code></li>
+                        <li><i class="bi bi-caret-right text-success me-1"></i> <code>15·x/(c + 9)</code> — иначе</li>
+                        <li><i class="bi bi-exclamation-triangle text-warning me-1"></i> Проверки: <code>c ≠ 0</code>, <code>c ≠ -9</code></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="faulty" role="tabpanel">
+            <div class="card shadow-sm">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0"><i class="bi bi-bug-fill me-1"></i> Блок-схема с ошибками</h5>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-3">
+                        <img src="~/images/faulty-function-detailed.png" alt="Блок-схема с ошибками" class="img-fluid border rounded" style="max-height: 450px;">
+                    </div>
+                    <div class="alert alert-warning">
+                        <h6><i class="bi bi-exclamation-triangle me-1"></i> Обнаруженные ошибки:</h6>
+                        <ul class="mb-0">
+                            <li><strong>№1:</strong> <code>a·x²</code> вместо <code>a·x⁴</code></li>
+                            <li><strong>№2:</strong> лишнее <code>+9</code> в знаменателе второй ветки</li>
+                            <li><strong>№3:</strong> константа <code>5</code> вместо <code>15</code> в третьей ветке</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="control-graph" role="tabpanel">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-graph-up me-1"></i> Управляющий граф</h5>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-4">
+                        <img src="~/images/control-flow-graph.png" alt="Управляющий граф" class="img-fluid border rounded" style="max-height: 450px;">
+                    </div>
+
+                    <div class="row">
+                            <div class="card h-100">
+                                <div class="card-header">
+                                    <i class="bi bi-calculator me-1"></i> Цикломатическая сложность
+                                </div>
+                                <div class="card-body">
+                                    <p>V(G) = p + 1 = 4 + 1 = <strong class="text-primary">5</strong></p>
+                                    <p>Требуется <strong>5 базовых путей</strong> для полного покрытия.</p>
+                                    <ul class="mb-0 small">
+                                        <li>1. x< 0, b≠0 → первая функция</li>
+                                        <li>2. x≥0, c≠0 → вторая функция</li>
+                                        <li>3. x≥0, c=0 → NaN</li>
+                                        <li>4. иначе, c≠-9 → третья функция</li>
+                                        <li>5. иначе, c=-9 → NaN</li>
+                                    </ul>
+                                </div>
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<style>
+    .nav-tabs .nav-link { color: #495057; font-weight: 500; }
+    .nav-tabs .nav-link.active { color: #0d6efd; font-weight: 600; }
+    .card { box-shadow: 0 0.15rem 0.3rem rgba(0,0,0,0.08); }
+</style>
+}
